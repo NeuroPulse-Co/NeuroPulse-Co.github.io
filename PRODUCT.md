@@ -10,7 +10,7 @@ web
 
 Four audiences, all confirmed as primary. Each reads the same pages for a different job:
 
-- **Supervisor and examiners** (Dr. Charith Chitraranjan, the evaluation panel, thesis reviewers): judge progress and rigor. They need to see at a glance what is finished, what is in progress, and why the plan changed.
+- **Supervisors and examiners** (Dr. Charith Chitraranjan, internal supervisor; Prof. Varuna de Silva, external supervisor; the evaluation panel, thesis reviewers): judge progress and rigor. They need to see at a glance what is finished, what is in progress, and why the plan changed.
 - **ML researchers** working on pruning and continual learning: decide whether a result is trustworthy enough to reuse or challenge. They need the question, hypothesis, data split, seeds and code behind each number.
 - **The team itself** (four final-year students, University of Moratuwa): uses the site as the working record of the project and as the source for thesis chapters.
 - **Recruiters and the general public**: want the story and why it matters more than the numbers, so they need plain-language entry points.
