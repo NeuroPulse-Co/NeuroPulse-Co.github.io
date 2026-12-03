@@ -7,6 +7,7 @@ import { getCollection } from "astro:content";
 import { people, publishedPosts, studyPath } from "../lib/data";
 
 const supervisor = people().find((p) => p.role === "supervisor")?.name ?? "our supervisor";
+const external = people().find((p) => p.role === "supervisor-external")?.name;
 const all = await getCollection("studies");
 const link = (id: string) => {
   const s = all.find((x) => x.data.id === id);
@@ -19,7 +20,7 @@ const hasNotes = (await publishedPosts()).length > 0;
     <header class="story-head">
       <h1>Can a network learn new tasks without forgetting, by keeping what it needs to function?</h1>
       <p class="byline">
-        We are four final-year students in the Department of Computer Science and Engineering at the University of Moratuwa, supervised by {supervisor}.
+        We are four final-year students in the Department of Computer Science and Engineering at the University of Moratuwa, supervised by {supervisor}{external && <>, with {external} of Aston University as external supervisor</>}.
       </p>
     </header>
 

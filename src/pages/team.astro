@@ -10,11 +10,11 @@ const wsOf = (p: (typeof ppl)[number]) => workstreamMeta().filter((w) => w.owner
 const students = ppl.filter((p) => p.role === "student");
 const supervisors = ppl.filter((p) => p.role.startsWith("supervisor"));
 ---
-<Base title="Team" description="The students and supervisor behind NeuroPulse.">
+<Base title="Team" description="The students and supervisors behind NeuroPulse.">
   <div class="container">
     <section class="section">
       <h1>The team</h1>
-      <p class="lede">Four final-year Computer Science and Engineering students at the University of Moratuwa, and our supervisor. The studies listed under each person are the ones they own, taken directly from our records.</p>
+      <p class="lede">Four final-year Computer Science and Engineering students at the University of Moratuwa, and our {supervisors.length === 1 ? "supervisor" : "supervisors"}. The studies listed under each person are the ones they own, taken directly from our records.</p>
     </section>
     <section class="section">
       <h2>Students</h2>
@@ -46,7 +46,7 @@ const supervisors = ppl.filter((p) => p.role.startsWith("supervisor"));
       <h2>{supervisors.length === 1 ? "Supervisor" : "Supervisors"}</h2>
       <div class="grid grid-2">
         {supervisors.map((p) => (
-          <div class="card"><div class="person"><div class="avatar" aria-hidden="true">{initials(nameOf(p))}</div><div><h3 style="margin:0">{p.name}</h3><p class="muted small" style="margin:0">Supervisor</p></div></div></div>
+          <div class="card"><div class="person"><div class="avatar" aria-hidden="true">{initials(nameOf(p))}</div><div><h3 style="margin:0">{p.name}</h3><p class="muted small" style="margin:0">{p.role === "supervisor-external" ? "External supervisor, Aston University" : "Internal supervisor, University of Moratuwa"}</p></div></div></div>
         ))}
       </div>
     </section>
