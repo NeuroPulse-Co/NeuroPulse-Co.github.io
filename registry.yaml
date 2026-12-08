@@ -7,3 +7,4 @@ repos:
   - { name: ASF-S, branch: main }
   - { name: AFC-Prune, branch: main }
   - { name: ASF-S_Hard_Freezing, branch: main }
+  - { name: eAFC, branch: main }
