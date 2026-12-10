@@ -60,8 +60,9 @@ const hasNotes = (await publishedPosts()).length > 0;
         </p>
         <p>
           So we stopped reproducing and started measuring. We rebuilt the method as a <a href={link("s0-skeleton")}>tested package</a> that matches
-          the original code exactly, and we are now <a href={link("s1-baselines")}>comparing our corrected score with eleven other ways of choosing filters</a>
-          under one fair protocol. So far it beats random choice but loses to Taylor importance and to weight size.
+          the original code exactly, and <a href={link("s1-baselines")}>compared our corrected score with eleven other ways of choosing filters</a>
+          under one fair protocol. With three quarters of the network removed and only the last layer retrained, it ranks eighth of twelve: −10.65
+          points, against −8.35 for Taylor importance and −11.39 for random filters.
         </p>
         <p><a href="/studies/">Every study, with its evidence</a></p>
       </section>
@@ -69,10 +70,18 @@ const hasNotes = (await publishedPosts()).length > 0;
       <section aria-labelledby="ch3">
         <h2 id="ch3">What we are doing next</h2>
         <p>
-          By 6 December we decide whether the functional score earns a place in our method. We wrote the test down before running it: the corrected
-          score must come within the 95% confidence interval of the best simple score at the same size, or preserve the network's functional pattern
-          measurably better. If it does neither, it becomes one option among several, and our contribution moves to two things that hold either way:
-          deciding how much of the network each task gets, and the reproduction itself.
+          We gave functional connectivity three fair chances, each with its pass mark written down before the run. The corrected score
+          <a href={link("r0-go-no-go")}>did not earn a place in our method</a>: it fell short of the best simple score, and it kept the network's
+          functional pattern no better than random filters did. The paper's connectivity measure
+          <a href={link("s2-afc-beyond-logits")}>added nothing to what the network's outputs already tell us</a> about accuracy after pruning.
+          Then we built our own map, effective AFC, from how neuroscience measures connectivity. It is reliable, but it does not predict which units
+          can stand in for each other when we remove them, <a href={link("e1-validation")}>in a small network</a> or
+          <a href={link("e1b-deeper-network")}>in the deeper layers of a larger one</a>. Both networks turned out to be so redundant that removing
+          a unit costs almost nothing once the next layer adjusts.
+        </p>
+        <p>
+          So connectivity stays what it is good at: a way to look inside a network, not a rule for what to keep. Our contribution moves to what
+          holds either way: deciding how much of the network each task gets, and the reproduction itself.
         </p>
         <p>
           From December we build the two continual learning methods our proposal set out. The first freezes each task's most important units. The
