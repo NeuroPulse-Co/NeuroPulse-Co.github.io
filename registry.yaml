@@ -8,3 +8,5 @@ repos:
   - { name: AFC-Prune, branch: main }
   - { name: ASF-S_Hard_Freezing, branch: main }
   - { name: eAFC, branch: main }
+  - { name: Excitability-CL, branch: main }   # needs the repo to be public
+  - { name: Edge-CL, branch: main }           # needs the repo to be public
