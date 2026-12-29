@@ -201,3 +201,28 @@
   definition: >-
     A continual learning benchmark made by cutting the ten CIFAR-10 image classes into five tasks of
     two classes each. Split-MNIST and Split-CIFAR-100 are built the same way.
+
+- term: Use trace
+  full: ""
+  definition: >-
+    Our per-unit measure of how much a task needs a unit: how active the unit is, multiplied by how
+    much the loss depends on it, accumulated during training. It is close to Taylor importance.
+
+- term: Partial protection
+  full: ""
+  definition: >-
+    Freezing a unit chosen for an old task, and closing its inputs from unprotected units, while the
+    old task still reads every unit. Units it reads that were left free can still change under it.
+
+- term: Full isolation
+  full: ""
+  definition: >-
+    Protecting the units chosen for an old task so that the task reads only those units and the ones
+    protected before it. Nothing the task uses can change, so it cannot forget. It needs the task
+    identity at test time to know which units to read.
+
+- term: Blind analysis
+  full: ""
+  definition: >-
+    Analysing results with the methods' names replaced by letters, so that what we expect cannot steer
+    what we conclude. The key is opened only after our predictions are written down and committed.
